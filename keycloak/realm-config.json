@@ -1,0 +1,101 @@
+{
+  "realm": "HarvestShare",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      { "name": "donor" },
+      { "name": "volunteer" }
+    ]
+  },
+  "users": [
+    {
+      "username": "david",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "David",
+      "lastName": "Donor",
+      "email": "david@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["donor"]
+    },
+    {
+      "username": "vera",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Vera",
+      "lastName": "Volunteer",
+      "email": "vera@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["volunteer"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "edge-service",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "hs-dev-8f4c92b7e1a63d05c9b247fe",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "http://localhost:9000",
+      "redirectUris": [
+        "http://localhost:9000/login/oauth2/code/*"
+      ],
+      "webOrigins": ["http://localhost:9000"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:9000"
+      },
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "harvest-share-test",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

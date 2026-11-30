@@ -1,0 +1,3 @@
+CREATE DATABASE donation;
+CREATE DATABASE matching;
+CREATE DATABASE route;
