@@ -10,7 +10,7 @@ services:
     ports:
       - 5432:5432
     volumes:
-      - ./postgresql/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ../kubernetes/platform/base/postgresql/init.sql:/docker-entrypoint-initdb.d/init.sql
 
   redis:
     image: redis:7
@@ -29,13 +29,13 @@ services:
       - 15672:15672
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.0
+    image: quay.io/keyclo../kubernetes/platform/base/keycloak:26.0
     container_name: keycloak
     command: start-dev --import-realm
     environment:
       - KC_BOOTSTRAP_ADMIN_USERNAME=admin
       - KC_BOOTSTRAP_ADMIN_PASSWORD=password
     volumes:
-      - ../keycloak:/opt/keycloak/data/import
+      - ../kubernetes/platform/base/keycloak:/opt/keycloak/data/import
     ports:
       - 8080:8080
