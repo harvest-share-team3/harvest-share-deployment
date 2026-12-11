@@ -5,7 +5,8 @@
   "roles": {
     "realm": [
       { "name": "donor" },
-      { "name": "volunteer" }
+      { "name": "volunteer" },
+      { "name": "shelter" }
     ]
   },
   "users": [
@@ -40,6 +41,78 @@
         }
       ],
       "realmRoles": ["volunteer"]
+    },
+    {
+      "username": "northside",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Northside",
+      "lastName": "Pantry",
+      "email": "northside@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["shelter"]
+    },
+    {
+      "username": "downtown",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Downtown",
+      "lastName": "Kitchen",
+      "email": "downtown@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["shelter"]
+    },
+    {
+      "username": "campus",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Campus",
+      "lastName": "Food Bank",
+      "email": "campus@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["shelter"]
+    },
+    {
+      "username": "riverside",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Riverside",
+      "lastName": "Shelter",
+      "email": "riverside@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["shelter"]
+    },
+    {
+      "username": "service-account-notification-service",
+      "enabled": true,
+      "serviceAccountClientId": "notification-service",
+      "clientRoles": {
+        "realm-management": ["view-users"]
+      }
     }
   ],
   "clients": [
@@ -74,6 +147,16 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "notification-service",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "hs-dev-notification-3b9d71c4e2a8f605",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
     },
     {
       "clientId": "harvest-share-test",
