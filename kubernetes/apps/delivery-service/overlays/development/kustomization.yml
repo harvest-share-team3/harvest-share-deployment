@@ -1,0 +1,33 @@
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+images:
+  - name: delivery-service
+    newName: delivery-service
+    newTag: dev
+
+patches:
+  - target:
+      kind: Deployment
+      name: delivery-service
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: delivery-service
+      spec:
+        template:
+          spec:
+            containers:
+              - name: delivery-service
+                env:
+                  - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI
+                    value: http://localhost:8081/realms/HarvestShare
+                  - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI
+                    value: http://keycloak:8080/realms/HarvestShare/protocol/openid-connect/certs
+                  - name: DELIVERY_TEST_DRIVER_ID
+                    value: "88641bc8-1c4d-40c9-9849-12c01f921465"
