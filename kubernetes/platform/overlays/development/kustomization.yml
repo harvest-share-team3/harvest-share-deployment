@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - ../../base
+  - mailpit.yml
 
 secretGenerator:
   - name: platform-credentials

@@ -111,7 +111,9 @@
       "enabled": true,
       "serviceAccountClientId": "notification-service",
       "clientRoles": {
-        "realm-management": ["view-users"]
+        "realm-management": [
+          "view-users"
+        ]
       }
     }
   ],
@@ -179,6 +181,16 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "notification-service",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false
     }
   ]
 }
