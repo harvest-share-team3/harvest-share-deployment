@@ -29,7 +29,7 @@ services:
       - 15672:15672
 
   keycloak:
-    image: quay.io/keyclo../kubernetes/platform/base/keycloak:26.0
+    image: quay.io/keycloak/keycloak:26.0
     container_name: keycloak
     command: start-dev --import-realm
     environment:
