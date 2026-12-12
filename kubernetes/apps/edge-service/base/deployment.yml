@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: edge-service, labels: { app: edge-service } }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: edge-service } }
+  template:
+    metadata: { labels: { app: edge-service } }
+    spec:
+      containers:
+        - name: edge-service
+          image: edge-service
+          imagePullPolicy: IfNotPresent
+          ports: [ { containerPort: 9000 } ]
+          env:
+            - { name: BPL_JVM_THREAD_COUNT, value: "50" }
+            - { name: SPRING_DATA_REDIS_HOST, value: redis }
+            - { name: DONATION_SERVICE_URL, value: "http://donation-service" }
+            - { name: MATCHING_SERVICE_URL, value: "http://matching-service" }
+            - { name: ROUTE_SERVICE_URL, value: "http://route-service" }
+            - name: SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_KEYCLOAK_CLIENT_SECRET
+              valueFrom: { secretKeyRef: { name: platform-credentials, key: edge-client-secret } }
+          envFrom:
+            - configMapRef: { name: environment-config, optional: true }
+          resources:
+            requests: { cpu: 100m, memory: 512Mi }
+            limits: { memory: 768Mi }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 9000 }
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 9000 }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 9000 }
+            periodSeconds: 10
+          lifecycle:
+            preStop: { exec: { command: ["sh", "-c", "sleep 5"] } }
