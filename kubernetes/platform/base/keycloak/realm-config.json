@@ -5,7 +5,8 @@
   "roles": {
     "realm": [
       { "name": "donor" },
-      { "name": "volunteer" }
+      { "name": "volunteer" },
+      { "name": "shelter" }
     ]
   },
   "users": [
@@ -40,6 +41,32 @@
         }
       ],
       "realmRoles": ["volunteer"]
+    },
+    {
+      "username": "northside",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Northside",
+      "lastName": "Pantry",
+      "email": "northside@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["shelter"]
+    },
+    {
+      "username": "service-account-notification-service",
+      "enabled": true,
+      "serviceAccountClientId": "notification-service",
+      "clientRoles": {
+        "realm-management": [
+          "view-users"
+        ]
+      }
     }
   ],
   "clients": [
@@ -96,6 +123,16 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "notification-service",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false
     }
   ]
 }
