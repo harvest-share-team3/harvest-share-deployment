@@ -2,3 +2,4 @@ CREATE DATABASE donation;
 CREATE DATABASE matching;
 CREATE DATABASE route;
 CREATE DATABASE notification;
+CREATE DATABASE delivery;
