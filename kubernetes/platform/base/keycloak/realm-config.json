@@ -181,16 +181,6 @@
           }
         }
       ]
-    },
-    {
-      "clientId": "notification-service",
-      "enabled": true,
-      "publicClient": false,
-      "clientAuthenticatorType": "client-secret",
-      "serviceAccountsEnabled": true,
-      "standardFlowEnabled": false,
-      "directAccessGrantsEnabled": false,
-      "implicitFlowEnabled": false
     }
   ]
 }
